@@ -1,6 +1,53 @@
 ---
 title: Menu principal
 items:
+- title: À propos
+  slug: a-propos
+  target: "/a-propos/"
+  kind: page
+  new_tab: false
+  children: []
+  descendants_targets: []
+  path: "/pages/a-propos"
+  file: content/fr/pages/a-propos/_index.html
+- title: Services
+  slug: services
+  target: "/services/"
+  kind: page
+  new_tab: false
+  children:
+  - title: Masterclass d'expert
+    slug: masterclass-d-expert
+    target: "/services/masterclass-dexpert/"
+    kind: page
+    new_tab: false
+    children: []
+    descendants_targets: []
+    path: "/pages/services/masterclass-dexpert"
+    file: content/fr/pages/services/masterclass-dexpert/_index.html
+  - title: Mission d'expertise
+    slug: mission-d-expertise
+    target: "/services/mission-dexpertise/"
+    kind: page
+    new_tab: false
+    children: []
+    descendants_targets: []
+    path: "/pages/services/mission-dexpertise"
+    file: content/fr/pages/services/mission-dexpertise/_index.html
+  descendants_targets:
+  - "/services/masterclass-dexpert/"
+  - "/services/mission-dexpertise/"
+  path: "/pages/services"
+  file: content/fr/pages/services/_index.html
+- title: Réseaux
+  slug: reseaux
+  target: "/reseaux/"
+  kind: page
+  new_tab: false
+  children: []
+  descendants_targets: []
+  path: "/pages/reseaux"
+  file: content/fr/pages/reseaux/_index.html
 - title: Fichiers
   slug: fichiers
   target: "/fichiers/"
@@ -37,22 +84,4 @@ items:
   descendants_targets: []
   path: "/organizations"
   file: content/fr/organizations/_index.html
-- title: Réseaux
-  slug: reseaux
-  target: "/reseaux/"
-  kind: page
-  new_tab: false
-  children: []
-  descendants_targets: []
-  path: "/pages/reseaux"
-  file: content/fr/pages/reseaux/_index.html
-- title: À propos
-  slug: a-propos
-  target: "/a-propos/"
-  kind: page
-  new_tab: false
-  children: []
-  descendants_targets: []
-  path: "/pages/a-propos"
-  file: content/fr/pages/a-propos/_index.html
 
