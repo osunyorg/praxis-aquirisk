@@ -204,7 +204,7 @@ header#document-header .dropdown-menu
 
 // Hero: landscape map flush right, top and bottom on desktop (Figma lead-carte)
 
-.hero.hero--image-landscape
+body:not(.page__home) .hero.hero--image-landscape
     @include media-breakpoint-up(desktop)
         padding-bottom: 0
         > .container
@@ -237,6 +237,45 @@ header#document-header .dropdown-menu
                 img
                     height: 100%
                     object-fit: cover
+
+// Hero home: title left, text and button right, map full width below (Figma lead-home)
+
+.page__home .hero.hero--image-landscape
+    @include media-breakpoint-up(desktop)
+        padding-bottom: 0
+        .content
+            display: block
+            .hero-text
+                align-items: end
+                column-gap: var(--grid-gutter)
+                display: grid
+                // 512 px at 1600 px, as in Figma
+                grid-template-columns: 1fr calc(#{columns(4)} + var(--grid-gutter))
+                // Title extra height goes to the text row, button keeps its own row
+                grid-template-rows: 1fr auto
+                margin-top: 0
+                width: auto
+                // Subgrid splits title and text without changing the hgroup
+                hgroup
+                    align-items: end
+                    display: grid
+                    grid-column: 1 / -1
+                    grid-row: 1 / span 2
+                    grid-template-columns: subgrid
+                    grid-template-rows: subgrid
+                    h1
+                        grid-column: 1
+                        grid-row: 1 / span 2
+                    p
+                        grid-column: 2
+                        grid-row: 1
+                        margin-top: 0
+                .hero-actions
+                    grid-column: 2
+                    grid-row: 2
+            figure
+                margin: $spacing-5 var(--grid-gutter-negative) 0
+                width: auto
 
 // Blocks: persons name in h4 (Figma block-person)
 
