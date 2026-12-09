@@ -158,13 +158,6 @@ footer#document-footer
     --color-background: #{$color-dark-background}
     --color-background-alt: #{$color-dark-background-alt}
 
-// Header: logo
-
-header#document-header,
-footer#document-footer
-    .logo .logo-text
-        @include h3
-
 // Header: dropdown shadow instead of overlay
 
 header#document-header
@@ -293,18 +286,6 @@ header#document-header .dropdown-menu
             white-space: normal !important
             width: auto !important
 
-// Footer: top line
-
-footer#document-footer
-    padding-top: 0
-    &::before
-        border-top: var(--border-width) solid var(--color-border)
-        content: ""
-        display: block
-        margin: 0 auto $spacing-5
-        max-width: calc(100% - var(--grid-gutter) * 2)
-        width: calc(var(--grid-width) - var(--grid-gutter) * 2)
-
 // Hero: title as h1, subtitle as lead, summary as body (Figma lead-carte)
 
 .hero
@@ -316,13 +297,6 @@ footer#document-footer
         hgroup.has-lead > p
             @include body-text
             margin-top: space(6)
-
-// Breadcrumb: bottom line
-
-.breadcrumb-container::after
-    border-bottom: var(--border-width) solid var(--color-border)
-    content: ""
-    display: block
 
 // Hero: person image overflow
 
@@ -485,11 +459,6 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
 
 .document-content > .blocks .block:first-child
     margin-top: var(--block-space-y)
-
-// Blocks: title
-
-.block.block-title
-    margin-bottom: var(--block-space-y)
 
 // Blocks: testimonials
 
@@ -921,20 +890,7 @@ body[class*="__section"]:not(.pages__section) .document-content > .container
         padding-bottom: calc(var(--block-space-y) / 2)
         padding-top: calc(var(--block-space-y) / 2)
 
-// Breadcrumb: spacing below
-
-.breadcrumb-container
-    margin-bottom: var(--block-space-y)
-
-.breadcrumb-container ~ .document-content
-    > .blocks > .block:first-child
-        margin-top: var(--grid-gutter)
-    > :is(.container:first-child, .agenda-filters + .container) > :first-child
-        margin-top: 0
-        &:is(#{$card-lists}) > li:first-child
-            padding-top: 0
-    > .agenda-filters:not(:has(.container > *))
-        display: none
+// Organizations: logo spacing
 
 .organizations__page .document-content .organization-presentation-container:not(:has(*)) + .organization-logo
     margin-top: 0
