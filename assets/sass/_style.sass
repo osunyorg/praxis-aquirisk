@@ -29,6 +29,8 @@
     --color-accent: #{$color-dark-accent}
     --color-background: #{$color-dark-background}
     --color-background-alt: #{$color-dark-background-alt}
+    // Two-mode SVG illustrations switch to their dark colors here
+    color-scheme: dark
 
 // Mixins: cards
 
@@ -70,6 +72,11 @@ form input:is([type="email"], [type="password"], [type="search"], [type="tel"], 
 
 .pf-modal .pf-input-wrapper
     border-bottom-color: $control-border-color
+
+// Color scheme: light by default, so two-mode SVG ignore the OS dark preference
+
+\:root
+    color-scheme: light
 
 // Night zones: local color tokens from the Figma dark mode
 
