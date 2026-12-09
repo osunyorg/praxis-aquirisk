@@ -276,6 +276,42 @@ header#document-header .dropdown-menu
             @include body-text
             margin-top: space(6)
 
+// Hero: landscape map flush right, top and bottom on desktop (Figma lead-carte)
+
+.hero.hero--image-landscape
+    @include media-breakpoint-up(desktop)
+        padding-bottom: 0
+        > .container
+            display: grid
+            grid-template-columns: 1fr 50%
+            grid-template-rows: auto auto 1fr
+        .breadcrumb-nav
+            grid-column: 1
+            grid-row: 1
+        .content
+            // Children become grid items, no semantic change
+            display: contents
+            .hero-text
+                grid-column: 1
+                grid-row: 2
+                padding-bottom: var(--grid-gutter)
+                padding-right: var(--grid-gutter)
+                width: auto
+            .hero-actions
+                grid-column: 1
+                grid-row: 3
+            figure
+                grid-column: 2
+                grid-row: 1 / span 3
+                margin-right: var(--grid-gutter-negative)
+                width: auto
+                picture
+                    display: block
+                    height: 100%
+                img
+                    height: 100%
+                    object-fit: cover
+
 // Hero: person image overflow
 
 \:is(.persons__page, .administrators__term, .authors__term, .researchers__term, .teachers__term) .hero--with-image:has(> .container:where(:only-child))
