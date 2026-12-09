@@ -1,20 +1,26 @@
 theme: osuny
 _merge: deep
 params:
+  head:
+    meta:
+      theme:
+        color: "#21153d"
+  logo:
+    header: "/assets/images/logo-aquirisk.svg"
+    footer: "/assets/images/logo-aquirisk.svg"
   menu:
     primary:
       level_2:
         title:
           active: true
   breadcrumb:
-    position: after-hero
+    position: hero-start
   summary:
     position: hero
   search:
     active: true
-  logo:
-    header: ''
-    footer: ''
+    positions:
+      - footer
   home:
     head:
       title: site
@@ -22,11 +28,3 @@ params:
     lightbox:
       in_hero:
         disabled: true
-  blocks:
-    pages:
-      alternate:
-        more: false
-  jobs:
-    index:
-      options:
-        with_more: false
