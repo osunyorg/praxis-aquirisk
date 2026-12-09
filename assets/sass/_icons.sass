@@ -1,0 +1,105 @@
+// Icons: "go to" arrows become a dot, inspired by the point in the illustrations
+// Imported after _configuration and before the theme, so the theme uses these mixins
+// LibSass cannot reuse an existing mixin: icon-glyph is a copy of the theme icon mixin
+// (themes/osuny/assets/sass/_theme/utils/icons.sass), to update after a theme upgrade
+
+// Dot: text color, hidden ring ready for hover
+
+=dot($pseudo-element: after)
+    &::#{$pseudo-element}
+        background-color: currentColor
+        border-radius: 50%
+        content: ""
+        display: inline-block
+        height: $dot-size
+        outline: $dot-ring-width solid transparent
+        outline-offset: $dot-ring-offset
+        transition: outline-color $color-duration ease
+        // Center the dot on lowercase letters
+        vertical-align: ($dot-x-height - $dot-size) / 2
+        width: $dot-size
+        @if $pseudo-element == "after"
+            margin-inline-start: $dot-size
+        @else
+            margin-inline-end: $dot-size
+        @content
+
+// Dot ring: accent color, shown on hover and keyboard focus
+
+=dot-ring
+    outline-color: var(--color-accent)
+
+// Theme icon mixin, unchanged
+
+@mixin icon-glyph($icon-name: '', $pseudo-element: before, $non-breaking: false)
+    $icon-code: map-get($icons, $icon-name)
+    &::#{$pseudo-element}
+        font-family: 'Icon'
+        font-style: normal
+        font-variant: normal
+        font-weight: normal
+        line-height: 1
+        speak: never
+        text-transform: none
+        @if $icons-custom
+            $icon-custom-code: map-get($icons-custom, $icon-name)
+            @if $icon-custom-code
+                font-family: $icons-custom-font-family
+                $icon-code: $icon-custom-code
+        @if $non-breaking
+            display: inline
+            @if $pseudo-element == "after"
+                content: " #{$icon-code}"
+            @if $pseudo-element == "before"
+                content: "#{$icon-code} "
+        @else
+            content: $icon-code
+            content: $icon-code #{/ ""}
+        @content
+
+// Theme override: dot for arrow-right-line, glyph for every other icon
+
+@mixin icon($icon-name: '', $pseudo-element: before, $non-breaking: false)
+    @if $icon-name == arrow-right-line
+        +dot($pseudo-element)
+            @content
+    @else
+        @include icon-glyph($icon-name, $pseudo-element, $non-breaking)
+            @content
+
+// Theme overrides: ring instead of translation on hover
+
+@mixin hover-translate-icon($pseudo: after, $distance: 10, $fade: false)
+    &::#{$pseudo}
+        display: inline-block
+        @if $fade
+            opacity: 0
+            transition: outline-color $color-duration ease, opacity $color-duration ease
+    &:hover,
+    &:focus-visible
+        &::#{$pseudo}
+            +dot-ring
+            @if $fade
+                opacity: 1
+
+@mixin small-arrow-right-hover($target: "&", $opacity: false)
+    #{$target}
+        @include icon(arrow-right-line, after, true)
+            @if $opacity
+                opacity: 0
+    &:hover,
+    &:focus-within
+        #{$target}
+            &::after
+                +dot-ring
+                @if $opacity
+                    opacity: 1
+
+@mixin arrow-right-hover($target: "&", $size: false)
+    #{$target}
+        @include icon(arrow-right-line, after)
+    &:hover,
+    &:focus-within
+        #{$target}
+            &::after
+                +dot-ring

@@ -39,19 +39,10 @@
         @include h3
         @include icon(arrow-right-line, after, true)
         color: var(--color-text)
-        &::after
-            left: 0
-            position: relative
-            transition: left $arrow-duration $arrow-ease-transition
-    .#{$title} a:any-link::after
-        display: inline
-        left: 0
-        position: relative
-        transition: left $arrow-duration $arrow-ease-transition
     &:has(.#{$title} a:hover, .#{$title} a:focus-visible)
         .#{$title} a:any-link::after,
         .#{$subtitle}::after
-            left: pxToRem(10)
+            +dot-ring
     hgroup:has(.#{$subtitle}) .#{$title} a::after
         content: none
     .#{$title}:not(hgroup .#{$title})
@@ -112,7 +103,7 @@ header#document-header
     html.has-menu-opened:not(.has-modal-opened, .has-offcanvas-opened) body::after
         opacity: 0
 
-// Header: dropdown links, arrow on title and level 2 links (Figma sub-menu)
+// Header: dropdown links, dot on title and level 2 links (Figma sub-menu)
 
 header#document-header .dropdown-menu
     .dropdown-menu-title,
@@ -121,13 +112,9 @@ header#document-header .dropdown-menu
         &,
         &:hover
             text-decoration-color: transparent
-        &::after
-            left: 0
-            position: relative
-            transition: left $arrow-duration $arrow-ease-transition
         &:hover::after,
         &:focus-visible::after
-            left: pxToRem(10)
+            +dot-ring
     .nav-level-2 a:hover
         text-decoration-color: $control-border-color
 
@@ -359,6 +346,18 @@ header#document-header .dropdown-menu
         @include media-breakpoint-up(desktop)
             line-height: $quote-line-height-desktop-short
 
+// Blocks: contact schedule, time range keeps its arrow (a dot would be ambiguous)
+
+.block-contact time + time
+    @include icon-glyph(arrow-right-line, before)
+        background-color: transparent
+        border-radius: 0
+        height: auto
+        margin-inline-end: 0
+        outline: 0
+        vertical-align: baseline
+        width: auto
+
 // Blocks: contact schedule
 
 .block-contact .schedule-table li:first-child
@@ -464,9 +463,6 @@ main .block-pages--grid .pages--grid
                 width: 100%
         hgroup
             padding: space(8) var(--grid-gutter) var(--grid-gutter)
-        // No arrow in Figma, the whole card stays clickable
-        .page-title a::after
-            content: none
         .page-subtitle
             @include body-text
             color: var(--color-text)

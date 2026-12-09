@@ -1,5 +1,13 @@
 @import "_theme/utils"
 @import "_fonts"
 @import "_configuration"
-@import "_theme/hugo-osuny"
+// Icons override theme mixins, so they must come after utils and before the rest
+// Same imports as _theme/hugo-osuny.sass minus utils: keep in sync after each theme update
+@import "_icons"
+@import "_theme/configuration"
+@import "_theme/vendors"
+@import "_theme/css-variables"
+@import "_theme/design-system"
+@import "_theme/blocks"
+@import "_theme/sections"
 @import "_style"
