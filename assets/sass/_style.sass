@@ -20,29 +20,17 @@
     @include media-breakpoint-up(md)
         --illustration-size: #{columns(2)}
 
-// Mixins: cards
+// Mixins: night zone, local color tokens from the Figma dark mode
 
-=pages-one-row($count, $columns, $columns-md)
-    .pages--grid:not(:has(.page-description)):has(> li:nth-child(#{$count}):last-child)
-        @include media-breakpoint-down(desktop)
-            display: grid
-            gap: $spacing-5 var(--grid-gutter)
-            grid-template-columns: repeat(2, minmax(0, 1fr))
-            > li + li
-                margin-top: 0
-        @include media-breakpoint-between(md, desktop)
-            grid-template-columns: repeat($columns-md, minmax(0, 1fr))
-        @include in-page-without-sidebar
-            grid-template-columns: repeat($columns, minmax(0, 1fr))
-            .media:has(picture.is-svg)
-                --illustration-size: #{columns(2)}
-            .page-title,
-            .page-subtitle
-                hyphens: auto
-                word-break: normal
-            .page-title
-                font-size: var(--h5-size)
-                line-height: var(--h5-line-height)
+=night-zone
+    --color-text: #{$color-dark-text}
+    --color-text-alt: #{$color-dark-text-alt}
+    --color-border: #{$color-dark-border}
+    --color-accent: #{$color-dark-accent}
+    --color-background: #{$color-dark-background}
+    --color-background-alt: #{$color-dark-background-alt}
+
+// Mixins: cards
 
 =card-titles($title, $subtitle)
     .#{$title}
@@ -97,12 +85,7 @@ form input:is([type="email"], [type="password"], [type="search"], [type="tel"], 
 header#document-header,
 .hero,
 footer#document-footer
-    --color-text: #{$color-dark-text}
-    --color-text-alt: #{$color-dark-text-alt}
-    --color-border: #{$color-dark-border}
-    --color-accent: #{$color-dark-accent}
-    --color-background: #{$color-dark-background}
-    --color-background-alt: #{$color-dark-background-alt}
+    +night-zone
 
 // Night zones: hero buttons in lilac like the Figma CTA (RGAA 3.2)
 
@@ -453,23 +436,44 @@ header#document-header .dropdown-menu
         [itemprop="text"]:first-child
             margin-left: columns(4)
 
-// Cards: illustrations
+// Blocks: pages grid as Figma block-service, two flat cards edge to edge
 
-.page .media picture.is-svg img
-    object-position: left center
-
-.pages--grid .page .media:has(picture.is-svg)
-    +small-card-illustration
-
-// Cards: 4 or 5 without description, one row on desktop
-
-+pages-one-row(4, 4, 2)
-+pages-one-row(5, 6, 3)
+// main prefix beats the theme grid (main > .blocks .pages--grid)
+main .block-pages--grid .pages--grid
+    gap: 0
+    margin-left: var(--grid-gutter-negative)
+    margin-right: var(--grid-gutter-negative)
+    > li + li
+        margin-top: 0
+    @include media-breakpoint-up(md)
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    > li:nth-child(odd) .page
+        background-color: $color-dark-accent
+    > li:nth-child(even) .page
+        +night-zone
+        background-color: var(--color-background)
+        color: var(--color-text)
+    .page
+        height: 100%
+        .media
+            margin: 0
+            order: -1
+            img
+                aspect-ratio: 3 / 2
+                object-fit: cover
+                width: 100%
+        hgroup
+            padding: space(8) var(--grid-gutter) var(--grid-gutter)
+        // No arrow in Figma, the whole card stays clickable
+        .page-title a::after
+            content: none
+        .page-subtitle
+            @include body-text
+            color: var(--color-text)
+            margin-top: space(4)
+            max-width: columns(4)
 
 // Cards: titles
-
-.pages--grid .page
-    +card-titles(page-title, page-subtitle)
 
 .block-pages--large .pages article.page
     +card-titles(page-title, page-subtitle)
