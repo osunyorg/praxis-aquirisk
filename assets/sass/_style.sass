@@ -358,6 +358,11 @@ body:not(.page__home) .hero.hero--image-landscape
     figure.media:has(picture.is-svg)
         +small-card-illustration
 
+// Blocks: features grid, two items share the full width (Figma block-functionality)
+.block-features--grid .features:has(> .feature:nth-child(2):last-child)
+    @include in-page-without-sidebar
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
 // Blocks: key figures, number as accent quote-short (Figma block-key-number)
 
 .block-key_figures li .key-figure-text
