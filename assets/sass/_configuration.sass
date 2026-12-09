@@ -15,6 +15,15 @@ $color-background: #f3eee9
 $color-background-alt: #ffffff
 $color-danger: #990000
 
+// Colors: night tokens from the Figma dark mode, used for header, hero and footer
+
+$color-dark-text: #ffffff
+$color-dark-text-alt: rgba($color-dark-text, 0.8)
+$color-dark-accent: #cbb8f4
+$color-dark-background: #21153d
+$color-dark-background-alt: #4a3884
+$color-dark-border: rgba($color-dark-text, 0.5)
+
 // Borders: 50% of text color reaches 3:1 for controls (RGAA 3.3)
 
 $color-border: color-mix(in srgb, var(--color-text) 50%, transparent)
@@ -130,17 +139,42 @@ $quote-letter-spacing-short: -0.02em // Custom
 $rich-text-vertical-space-before: 0.5em
 $rich-text-vertical-space-before-heading: 1.25em // Custom
 
-// Header, hero, footer
+// Header: night, without border (hover stays white, accent fails RGAA 3.2)
 
-$header-background: none
+$header-color: $color-dark-text
+$header-hover-color: $color-dark-text
+$header-background: $color-dark-background
 $header-border-bottom-width: 0
 $header-dropdown-full: true
-$header-dropdown-background: var(--color-background)
+$header-dropdown-background: $color-dark-background-alt
+$header-dropdown-color: $color-dark-text
+$header-sticky-background: $color-dark-background
+$header-sticky-color: $color-dark-text
+$header-sticky-dropdown-background: $color-dark-background-alt
+$header-nav-padding-y: space(4)
+$header-nav-padding-y-desktop: space(6)
+$header-logo-height: pxToRem(40)
+$header-logo-height-desktop: pxToRem(52)
+$header-height: pxToRem(76)
+$header-height-desktop: pxToRem(104)
+
+// Hero and breadcrumb: night
+
 $hero-height: 0
 $hero-height-desktop: 0
-$hero-background-color: none
-$breadcrumb-color-active: var(--color-text-alt)
-$footer-background-color: none
+$hero-color: $color-dark-text
+$hero-background-color: $color-dark-background
+$hero-credit-color: $color-dark-text-alt
+$breadcrumb-color: $hero-color
+$breadcrumb-color-active: $color-dark-text-alt
+$breadcrumb-icon-color: $color-dark-text-alt
+
+// Footer: night
+
+$footer-color: $color-dark-text
+$footer-background-color: $color-dark-background
+$footer-logo-height: pxToRem(40)
+$footer-logo-height-desktop: pxToRem(52)
 
 // Buttons
 
@@ -164,23 +198,41 @@ $btn-min-width-desktop: 0
 
 // Blocks
 
-$block-space-y: space(24)
+$block-space-y: space(18)
 $block-space-y-desktop: space(32)
 $block-space-y-with-sidebar: space(32)
-$heading-margin-bottom: calc(#{$block-space-y} / 2)
+$heading-margin-bottom: space(6)
 $heading-margin-bottom-desktop: calc(#{$block-space-y-desktop} / 2)
 $heading-margin-bottom-with-sidebar: calc(#{$block-space-y-with-sidebar} / 2)
 $block-testimonials-color: var(--color-text)
-$block-call-to-action-button-hover-background: transparent
-$block-call-to-action-button-hover-border: var(--border-width) solid var(--color-text)
-$block-call-to-action-button-hover-color: var(--color-text)
-$block-call-to-action-accent-background: var(--color-background-alt)
-$block-call-to-action-accent-color: var(--color-text)
-$block-call-to-action-accent-button-background: var(--color-text)
-$block-call-to-action-accent-button-color: var(--color-background)
-$block-call-to-action-accent-button-hover-background: transparent
-$block-call-to-action-accent-button-hover-border: var(--border-width) solid var(--color-text)
+
+// Blocks: call to action (accent background chosen in Osuny admin)
+
+$block-call-to-action-button-hover-background: $btn-hover-background
+$block-call-to-action-button-hover-border: $btn-hover-border
+$block-call-to-action-button-hover-color: $btn-hover-color
+$block-call-to-action-accent-button-background: $color-dark-accent
+$block-call-to-action-accent-button-border: var(--border-width) solid $color-dark-accent
+$block-call-to-action-accent-button-color: var(--color-text)
+$block-call-to-action-accent-button-hover-background: $color-dark-text
+$block-call-to-action-accent-button-hover-border: var(--border-width) solid $color-dark-text
 $block-call-to-action-accent-button-hover-color: var(--color-text)
+
+// Blocks: key figures (numbers as quote short, legend as meta)
+
+$block-key_figures-number-font-weight: normal
+$block-key_figures-number-font-size: $quote-size-short
+$block-key_figures-number-font-size-desktop: $quote-size-desktop-short
+$block-key_figures-number-font-size-lg: $quote-size-desktop-short
+$block-key_figures-number-font-size-xl: $quote-size-desktop-short
+$block-key_figures-number-font-size-xxl: $quote-size-desktop-short
+$block-key_figures-font-size: $meta-size
+$block-key_figures-font-size-desktop: $meta-size-desktop
+$block-key_figures-font-size-lg: $meta-size-desktop
+$block-key_figures-font-size-xl: $meta-size-desktop
+$block-key_figures-font-size-xxl: $meta-size-desktop
+
+// Blocks: others
 $block-timeline-horizontal-background: transparent
 $block-timeline-bullet-width: pxToRem(8)
 $table-head-font-size: $h6-size
@@ -196,7 +248,7 @@ $video-cover-filter: grayscale(1) // Custom
 
 // Persons
 
-$avatar-border-radius: 0
+$avatar-border-radius: 50%
 
 // Organizations
 
