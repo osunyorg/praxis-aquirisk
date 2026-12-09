@@ -469,12 +469,36 @@ main .block-pages--grid .pages--grid
             margin-top: space(4)
             max-width: columns(4)
 
+// Blocks: pages large with image, image flush to neighbour blocks and left edge
+main .block-pages--large.with-images
+    margin-top: 0
+    @include media-breakpoint-up(desktop)
+        margin-bottom: 0
+        .pages article .media
+            margin-left: var(--grid-gutter-negative)
+            width: calc(#{columns(6)} + var(--grid-gutter))
+main .block:has(+ .block-pages--large.with-images)
+    margin-bottom: 0
+@include media-breakpoint-up(desktop)
+    main .block-pages--large.with-images + .block
+        margin-top: 0
+
 // Cards: titles
+
+// Pages large: big text in h2 as in Figma variant large
+=pages-large-titles
+    .page-title:not(hgroup .page-title),
+    .page-subtitle
+        @include h2
+    .page-description
+        margin-top: $spacing-3
 
 .block-pages--large .pages article.page
     +card-titles(page-title, page-subtitle)
+    +pages-large-titles
     @include in-page-with-or-without-sidebar
         +card-titles(page-title, page-subtitle)
+        +pages-large-titles
 
 .block-pages--list .pages article.page
     +card-titles(page-title, page-subtitle)
