@@ -24,10 +24,11 @@ $color-dark-background: #21153d
 $color-dark-background-alt: #4a3884
 $color-dark-border: rgba($color-dark-text, 0.5)
 
-// Borders: 50% of text color reaches 3:1 for controls (RGAA 3.3)
+// Borders: lilac of the hero button on light backgrounds (decorative lines), night zones keep their own
 
-$color-border: color-mix(in srgb, var(--color-text) 50%, transparent)
-$control-border-color: var(--color-border) // Custom
+$color-border: $color-dark-accent
+// Controls keep a visible border (RGAA 3.3), accent is 8.32:1 on cream
+$control-border-color: var(--color-accent) // Custom
 
 // Headings
 
@@ -171,6 +172,8 @@ $hero-home-map-ratio: unquote("1600 / 750") // Custom, Figma carte-bandeau
 $breadcrumb-color: $hero-color
 $breadcrumb-color-active: $color-dark-text-alt
 $breadcrumb-icon-color: $color-dark-text-alt
+// Dot separator, as links (rendered by the icon override in _icons)
+$breadcrumb-icon: arrow-right-line
 
 // Footer: night
 
@@ -183,7 +186,7 @@ $footer-logo-height-desktop: pxToRem(52)
 
 $btn-font-size: $meta-size
 $btn-font-size-desktop: $meta-size-desktop
-$btn-font-weight: normal
+$btn-font-weight: $font-weight-medium
 $btn-line-height: $meta-line-height
 $btn-line-height-desktop: $meta-line-height-desktop // Custom
 $btn-color: var(--color-background)
