@@ -361,9 +361,13 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
             .person-name
                 margin-top: calc((#{columns(1)} - 1lh) / 2)
 
-// Blocks: persons and organizations titles
+// Blocks: persons name in h4 (Figma block-person)
 
-.block-persons .persons .person .person-name,
+.block-persons .persons .person .person-name
+    @include h4
+
+// Blocks: organizations titles
+
 .block-organizations .organizations .organization .organization-title,
 .block-organizations .organizations--grid.with-summaries .organization .organization-content .organization-title,
 .publications__page .document-content > .container .document-sidebar [itemprop="author"] .person .name
@@ -443,14 +447,18 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
 .block-testimonials
     blockquote
         font-size: $quote-size-short
+        letter-spacing: $quote-letter-spacing-short
         line-height: $quote-line-height-short
         @include media-breakpoint-up(desktop)
             font-size: $quote-size-desktop-short
+            line-height: $quote-line-height-desktop-short
         &.is-long
             font-size: $quote-size
+            letter-spacing: $quote-letter-spacing
             line-height: $quote-line-height
             @include media-breakpoint-up(desktop)
                 font-size: $quote-size-desktop-long
+                line-height: $quote-line-height-desktop
     &--carousel
         blockquote p,
         blockquote.is-long p
@@ -517,12 +525,10 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
 // Blocks: features
 
 .block-features .features .feature
-    .name
-        @include h4
     figure.media:has(picture.is-svg)
         +small-card-illustration
 
-// Blocks: key figures
+// Blocks: key figures, number as accent quote-short (Figma block-key-number)
 
 .block-key_figures li .key-figure-text
     @include meta
@@ -535,12 +541,12 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
         display: flex
         flex-wrap: wrap
     strong
-        @include h1
+        color: var(--color-accent)
+        letter-spacing: $quote-letter-spacing-short
+        line-height: $quote-line-height-short
         margin-inline-end: 0
-    @include media-breakpoint-down(md)
-        @include small
-        > span
-            @include body-text
+        @include media-breakpoint-up(desktop)
+            line-height: $quote-line-height-desktop-short
 
 // Blocks: links cards
 
@@ -655,8 +661,13 @@ table caption
         margin-bottom: 0
         + .description
             margin-top: $spacing-3
+    // Description in lead-sidebar (Figma block-CTA)
     .call_to_action .description p
-        @include lead
+        font-family: $lead-sidebar-font-family
+        font-size: var(--lead-sidebar-size)
+        font-weight: $lead-sidebar-weight
+        letter-spacing: $lead-sidebar-letter-spacing
+        line-height: var(--lead-sidebar-line-height)
     @include in-page-without-sidebar
         &--no_background .block-content
             padding-bottom: 0
