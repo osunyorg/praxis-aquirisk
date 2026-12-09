@@ -479,15 +479,33 @@ body:not(.page__home) .hero:is(#{$hero-map})
         .chapter .text
             width: columns(8)
 
-// Blocks: timeline
+// Rich text: dot bullets, same dot as links (native marker kept invisible for list semantics)
+
+.rich-text ul > li
+    &::marker
+        color: transparent
+    // Zero advance: the dot sits in the list indent, the text does not move
+    +dot(before)
+        margin-inline-end: $dot-size
+        margin-inline-start: -2 * $dot-size
+
+// Blocks: timeline, round dot as links centered on the title lowercase, accent line
 
 .block-timeline--vertical .timeline-event
-    &::before
-        border-radius: 0
+    // Dot top from the event top: title line center, shifted to the lowercase center
+    --timeline-dot-top: calc(var(--h4-line-height) / 2 + #{$dot-line-center-shift} - #{$dot-size} / 2)
+    &::before,
     &::after
-        background: var(--color-border)
-        margin-bottom: space(2)
-        margin-top: calc(#{$block-timeline-bullet-width} + #{space(2)})
+        // Dot sized on the title, like a link dot in a title
+        font-size: var(--h4-size)
+    &::before
+        margin-top: var(--timeline-dot-top)
+    &::after
+        background: var(--color-accent)
+        bottom: calc(#{space(2)} - var(--timeline-dot-top))
+        margin-bottom: 0
+        margin-top: 0
+        top: calc(var(--timeline-dot-top) + #{$dot-size} + #{space(2)})
     @include media-breakpoint-down(desktop)
         &::before
             left: calc(#{$block-timeline-bullet-width} / -2)
@@ -498,6 +516,9 @@ body:not(.page__home) .hero:is(#{$hero-map})
         &::before,
         &::after
             left: columns(4)
+        &::before
+            // Centered on the line, whatever the dot size
+            transform: translateX(-50%)
         &::after
             margin-left: calc((var(--grid-gutter) - var(--border-width)) / 2)
         .title
