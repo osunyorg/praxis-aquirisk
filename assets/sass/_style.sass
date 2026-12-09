@@ -462,19 +462,24 @@ main .block-pages--grid .pages--grid
             margin-top: space(4)
             max-width: columns(4)
 
-// Blocks: pages large with image, image flush to neighbour blocks and left edge
-main .block-pages--large.with-images
-    margin-top: 0
-    @include media-breakpoint-up(desktop)
+// Blocks: pages large with image, flush only to neighbours with a full background
+// Theme list of backgrounded blocks, plus our colored pages grid cards
+$pages-large-flush-neighbours: "#{$backgrounded_blocks}, .block-pages--grid"
+
+main .block:is(#{$pages-large-flush-neighbours})
+    + .block-pages--large.with-images
+        margin-top: 0
+    &:has(+ .block-pages--large.with-images)
         margin-bottom: 0
+@include media-breakpoint-up(desktop)
+    main .block-pages--large.with-images
         .pages article .media
             margin-left: var(--grid-gutter-negative)
             width: calc(#{columns(6)} + var(--grid-gutter))
-main .block:has(+ .block-pages--large.with-images)
-    margin-bottom: 0
-@include media-breakpoint-up(desktop)
-    main .block-pages--large.with-images + .block
-        margin-top: 0
+        &:has(+ .block:is(#{$pages-large-flush-neighbours}))
+            margin-bottom: 0
+        + .block:is(#{$pages-large-flush-neighbours})
+            margin-top: 0
 
 // Cards: titles
 
