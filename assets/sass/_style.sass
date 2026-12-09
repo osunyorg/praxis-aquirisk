@@ -173,11 +173,11 @@ header#document-header
     html.has-menu-opened:not(.has-modal-opened, .has-offcanvas-opened) body::after
         opacity: 0
 
-// Header: dropdown links
+// Header: dropdown links, arrow on title and level 2 links (Figma sub-menu)
 
 header#document-header .dropdown-menu
-    .dropdown-menu-title
-        @include h3
+    .dropdown-menu-title,
+    .nav-level-2 > li > a
         @include icon(arrow-right-line, after, true)
         &,
         &:hover
@@ -238,28 +238,6 @@ header#document-header .dropdown-menu
             background-color: var(--color-text)
             border-color: var(--color-text)
             box-shadow: inset 0 0 0 space(0.75) var(--color-background)
-
-// Header: menu
-
-.menu .dropdown-menu
-    .nav-level-2 > li.has-children > :is(a, span)
-        @include meta
-    .nav-level-3 a
-        @include signature
-
-.menu .dropdown-menu .nav-level-2:has(> .has-children)
-    @include grid(2, desktop)
-    @include media-breakpoint-up(desktop)
-        grid-template-columns: columns(4) 1fr
-        > li + li
-            margin-top: 0
-
-.menu .has-children:not(.upper-menu-i18n, .primary-i18n) .dropdown-menu.is-titled
-    @include media-breakpoint-up(desktop)
-        .dropdown-menu-heading
-            width: columns(4)
-        .nav-level-2
-            width: columns(8)
 
 // Header: mobile menu
 
