@@ -249,12 +249,9 @@ header#document-header .dropdown-menu
     html:has(.toc)
         scroll-behavior: smooth
 
-// Table of contents: item line
-
-.toc-container .toc-content
-    @include in-page-with-sidebar
-        margin-left: var(--grid-gutter-negative)
-        padding-left: var(--grid-gutter)
+// Table of contents: dot at the end of the item, same dot as links
+// Hidden dot keeps its space, so the text does not move when it shows
+// Colors inverted from the theme: items in accent, active item in text color, dot follows
 
 .toc ol li
     margin-top: 0
@@ -263,21 +260,17 @@ header#document-header .dropdown-menu
     a:hover
         text-decoration: none
     a
-        position: relative
-        &::after
+        color: var(--color-accent)
+        +dot(after)
             background-color: transparent
-            bottom: 0
-            content: ""
-            left: calc(var(--grid-gutter) / -2)
-            position: absolute
-            top: 0
             transition: background-color $color-duration ease
-            width: var(--border-width)
-        &.active::after
-            background-color: var(--color-text)
+        &.active
+            color: var(--color-text)
+            &::after
+                background-color: currentColor
     &:hover:not(:has(li:hover)) > a::after,
     > a:focus-visible::after
-        background-color: $control-border-color
+        background-color: currentColor
 
 .toc:has(li:hover, a:focus-visible) a.active::after
     background-color: transparent
