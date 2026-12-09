@@ -189,6 +189,15 @@ header#document-header .dropdown-menu
     margin-inline-end: $spacing-2
     padding-right: 0
 
+// Breadcrumb: no underline on mobile and tablet, as on desktop (shown on hover and focus)
+
+.breadcrumb-nav li a
+    @include media-breakpoint-down(desktop)
+        text-decoration-color: transparent
+        &:hover,
+        &:focus-visible
+            text-decoration-color: currentColor
+
 .search-button--primary .pf-trigger-btn
     @include media-breakpoint-down(desktop)
         justify-content: space-between
