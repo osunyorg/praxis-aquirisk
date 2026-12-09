@@ -11,7 +11,7 @@ header_text: >-
 url: "/"
 slug: ""
 date: 2026-10-08T15:16:12+02:00
-lastmod: 2026-12-09T13:02:21+01:00
+lastmod: 2026-12-09T13:06:11+01:00
 meta:
   hugo:
     permalink: "/"
@@ -20,7 +20,7 @@ meta:
     slug: ""
   dates:
     created_at: 2026-10-08T15:16:12+02:00
-    updated_at: 2026-12-09T13:02:21+01:00
+    updated_at: 2026-12-09T13:06:11+01:00
     published_at: 2026-10-08T15:16:12+02:00
 search:
   id: "9c433a71-44d9-4e8f-9f36-c449a982d5c1"
@@ -32,7 +32,7 @@ search:
     AQUIRISK - Cellule d'anticipation des risques géopolitiques et géoéconomiques Cellule d'anticipation des risques géopolitiques et géoéconomiques
 
   body: >-
-    <p>Notre mission  <br>   <br>AQUIRISK mobilise des experts internationaux du monde de la recherche dans des missions de conseil et de formation des acteurs socio-économiques. Cette cellule d'expertise accompagne les entreprises dans leur stratégie de développement international et les décideurs politiques dans leur dialogue avec les acteurs internationaux.</p>  <p> Échanger avec la cellule  <br>Un besoin d'information, de formation ou d'expertise sur un contexte international.</p>  <p>Contacter AQUIRISK <br>/contact/</p>
+    <p>Notre mission  <br>AQUIRISK mobilise des experts internationaux du monde de la recherche dans des missions de conseil et de formation des acteurs socio-économiques. Cette cellule d'expertise accompagne les entreprises dans leur stratégie de développement international et les décideurs politiques dans leur dialogue avec les acteurs internationaux.</p>  <p>Découvrir AQUIRISK <br>/a-propos/</p>  <p> Échanger avec la cellule  <br>Un besoin d'information, de formation ou d'expertise sur un contexte international.</p>  <p>Contacter AQUIRISK <br>/contact/</p>
 
 breadcrumbs:
   - title: >-
@@ -102,15 +102,19 @@ child_pages:
 
 
 header_cta:
+  target: "/services/"
+  external: false
+  label: >-
+    Découvrir les services
 
 
 contents_reading_time:
-  seconds: 18
+  seconds: 19
   text: >-
     moins d'une minute
 contents:
   - kind: block
-    template: title
+    template: call_to_action
     title: >-
       Notre mission
     slug: >-
@@ -124,25 +128,19 @@ contents:
         value: >-
           Notre mission
         heading: 2
-
-    data:
-      layout: classic
-
-
-  - kind: block
-    template: chapter
-
-
-    ranks:
-      base: 3
-    top:
-      active: false
-
+      description: >-
+        <p>AQUIRISK mobilise des experts internationaux du monde de la recherche dans des missions de conseil et de formation des acteurs socio-économiques. Cette cellule d'expertise accompagne les entreprises dans leur stratégie de développement international et les décideurs politiques dans leur dialogue avec les acteurs internationaux.</p>
     data:
       layout: no_background
       text: >-
         <p>AQUIRISK mobilise des experts internationaux du monde de la recherche dans des missions de conseil et de formation des acteurs socio-économiques. Cette cellule d'expertise accompagne les entreprises dans leur stratégie de développement international et les décideurs politiques dans leur dialogue avec les acteurs internationaux.</p>
-
+      buttons:
+        - 
+          title: >-
+            Découvrir AQUIRISK
+          url: >-
+            /a-propos/
+          target_blank: false
 
 
   - kind: block
@@ -150,14 +148,14 @@ contents:
 
 
     ranks:
-      base: 3
-      children: 3
+      base: 2
+      children: 2
     top:
       active: true
       title: 
         value: >-
           Services
-        heading: 3
+        heading: 2
         link: "/services/"
 
     data:
@@ -192,20 +190,50 @@ contents:
 
 
   - kind: block
+    template: pages
+
+
+    ranks:
+      base: 2
+      children: 2
+    top:
+      active: false
+
+    data:
+      options:
+        image: true
+        subtitle: true
+        categories: false
+        main_summary: true
+        summary: true
+
+      layout: large
+      pages:
+        - permalink: "/reseaux/"
+          path: "/pages/reseaux"
+          slug: "reseaux"
+          file: "content/fr/pages/reseaux/_index.html"
+          name: >-
+            Réseaux
+
+      quantity: 1
+
+
+  - kind: block
     template: call_to_action
     title: >-
       Échanger avec la cellule
     slug: >-
       echanger-avec-la-cellule
     ranks:
-      base: 3
-      self: 3
+      base: 2
+      self: 2
     top:
       active: true
       title: 
         value: >-
           Échanger avec la cellule
-        heading: 3
+        heading: 2
       description: >-
         <p>Un besoin d'information, de formation ou d'expertise sur un contexte international.</p>
     data:
@@ -219,36 +247,6 @@ contents:
           url: >-
             /contact/
           target_blank: false
-
-
-  - kind: block
-    template: pages
-
-
-    ranks:
-      base: 3
-      children: 3
-    top:
-      active: false
-
-    data:
-      options:
-        image: true
-        subtitle: true
-        categories: false
-        main_summary: true
-        summary: true
-
-      layout: grid
-      pages:
-        - permalink: "/reseaux/"
-          path: "/pages/reseaux"
-          slug: "reseaux"
-          file: "content/fr/pages/reseaux/_index.html"
-          name: >-
-            Réseaux
-
-      quantity: 1
 
 
 
