@@ -146,6 +146,18 @@ form input:is([type="email"], [type="password"], [type="search"], [type="tel"], 
 .pf-modal .pf-input-wrapper
     border-bottom-color: $control-border-color
 
+// Night zones: local color tokens from the Figma dark mode
+
+header#document-header,
+.hero,
+footer#document-footer
+    --color-text: #{$color-dark-text}
+    --color-text-alt: #{$color-dark-text-alt}
+    --color-border: #{$color-dark-border}
+    --color-accent: #{$color-dark-accent}
+    --color-background: #{$color-dark-background}
+    --color-background-alt: #{$color-dark-background-alt}
+
 // Header: logo
 
 header#document-header,
