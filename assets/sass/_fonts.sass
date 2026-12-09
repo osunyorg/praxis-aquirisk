@@ -1,1 +1,11 @@
 // @include font-face("Font name", font-file-in-fonts-without-extensions)
+
+// Silka roman: regular and medium from the mockup, bold for strong
+@include font-face("Silka", silka-roman/silka-regular-webfont, $weight: 400, $exts: (woff2))
+@include font-face("Silka", silka-roman/silka-medium-webfont, $weight: 500, $exts: (woff2))
+@include font-face("Silka", silka-roman/silka-bold-webfont, $weight: 700, $exts: (woff2))
+
+// Silka italic: same weights, for em in contents
+@include font-face("Silka", silka-italic/silka-regularitalic-webfont, $weight: 400, $style: italic, $exts: (woff2))
+@include font-face("Silka", silka-italic/silka-mediumitalic-webfont, $weight: 500, $style: italic, $exts: (woff2))
+@include font-face("Silka", silka-italic/silka-bolditalic-webfont, $weight: 700, $style: italic, $exts: (woff2))
