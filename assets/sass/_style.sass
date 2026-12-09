@@ -209,9 +209,28 @@ header#document-header .dropdown-menu
             @include body-text
             margin-top: space(6)
 
+// Hero map: landscape image, or SVG map (Osuny gives SVG no ratio, so the theme says square)
+$hero-map: ".hero--image-landscape, .hero--with-image:has(picture.is-svg)"
+
+// Hero map with SVG: cancel the theme square layout
+
+.hero.hero--image-square:has(picture.is-svg)
+    @include media-breakpoint-down(desktop)
+        margin-bottom: 0
+        .content figure
+            margin-bottom: 0
+            margin-left: var(--grid-gutter-negative)
+            margin-right: var(--grid-gutter-negative)
+    @include media-breakpoint-up(desktop)
+        .breadcrumb-nav
+            -webkit-mask-image: none
+            mask-image: none
+            .breadcrumb
+                padding-right: 0
+
 // Hero: landscape map flush right, top and bottom on desktop (Figma lead-carte)
 
-body:not(.page__home) .hero.hero--image-landscape
+body:not(.page__home) .hero:is(#{$hero-map})
     @include media-breakpoint-up(desktop)
         padding-bottom: 0
         > .container
@@ -247,7 +266,7 @@ body:not(.page__home) .hero.hero--image-landscape
 
 // Hero home: title left, text and button right, map full width below (Figma lead-home)
 
-.page__home .hero.hero--image-landscape
+.page__home .hero:is(#{$hero-map})
     @include media-breakpoint-up(desktop)
         padding-bottom: 0
         .content
