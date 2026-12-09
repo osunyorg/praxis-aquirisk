@@ -305,19 +305,17 @@ footer#document-footer
         max-width: calc(100% - var(--grid-gutter) * 2)
         width: calc(var(--grid-width) - var(--grid-gutter) * 2)
 
-// Hero
+// Hero: title as h1, subtitle as lead, summary as body (Figma lead-carte)
 
 .hero
-    padding-bottom: 0
-    + .breadcrumb-container
-        margin-top: var(--block-space-y)
     .content
-        h1:has(> span)
-            @include h3
-            > span
-                @include h1
-                color: inherit
-                margin-top: $spacing-1
+        h1 > span
+            @include lead
+            color: inherit
+            margin-top: space(6)
+        hgroup.has-lead > p
+            @include body-text
+            margin-top: space(6)
 
 // Breadcrumb: bottom line
 
