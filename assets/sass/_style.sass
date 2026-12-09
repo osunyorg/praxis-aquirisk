@@ -462,6 +462,13 @@ main .block-pages--grid .pages--grid
             margin-top: space(4)
             max-width: columns(4)
 
+// Pages: children grid (section without blocks) flush to hero and footer
+main .document-content > .block-pages--children.block-pages--grid
+    margin-bottom: 0
+    margin-top: 0
+main:has(.document-content > .block-pages--children.block-pages--grid:last-child)
+    padding-bottom: 0
+
 // Blocks: pages large with image, flush only to neighbours with a full background
 // Theme list of backgrounded blocks, plus our colored pages grid cards
 $pages-large-flush-neighbours: "#{$backgrounded_blocks}, .block-pages--grid"
