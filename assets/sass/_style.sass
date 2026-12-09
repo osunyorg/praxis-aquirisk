@@ -514,7 +514,8 @@ body:not(.page__home) .hero:is(#{$hero-map})
     &::before
         margin-top: var(--timeline-dot-top)
     &::after
-        background: var(--color-accent)
+        // Same lilac as the other lines on light backgrounds
+        background: var(--color-border)
         bottom: calc(#{space(2)} - var(--timeline-dot-top))
         margin-bottom: 0
         margin-top: 0
